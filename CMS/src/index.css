@@ -1,0 +1,19 @@
+
+
+@import "tailwindcss";
+
+:root {
+  --color-purple: #7c3aed;
+  --color-purple-dark: #6d28d9;
+  --color-golden: #f59e0b;
+  --color-golden-light: #fbbf24;
+  --color-white: #ffffff;
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-700: #374151;
+  --color-gray-900: #111827;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+}
+
