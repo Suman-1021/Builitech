@@ -1,0 +1,10 @@
+<svg viewBox="0 0 200 50" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+  <!-- Yellow/Gold chevron -->
+  <g transform="translate(0, 5)">
+    <polygon points="8,20 18,10 22,14 12,24" fill="#D4A840"/>
+    <polygon points="18,10 28,0 32,4 22,14" fill="#E8C547"/>
+  </g>
+  
+  <!-- Text "BUILITECH" -->
+  <text x="38" y="32" font-family="Arial, sans-serif" font-size="24" font-weight="900" fill="#2D2520" letter-spacing="0.5">BUILITECH</text>
+</svg>
