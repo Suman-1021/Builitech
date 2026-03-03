@@ -1,35 +1,35 @@
 "use client"
 
-import { useState, useMemo } from "react"
+import { useState, useEffect, useMemo } from "react"
 import { Plus, Trash2, Edit2, Briefcase, DollarSign } from "lucide-react"
 import JobForm from "./forms/JobForm"
-
-interface Job {
-  id: string
-  title: string
-  department: string
-  description: string
-  requirements: string
-  salary: string
-}
+import { jobsApi, type Job } from "../api"
 
 export default function JobsManager() {
-  const [jobs, setJobs] = useState<Job[]>([
-    {
-      id: "1",
-      title: "Senior React Developer",
-      department: "Engineering",
-      description:
-        "We are looking for an experienced React developer to join our innovative team and lead frontend development initiatives",
-      requirements: "5+ years experience, Expert in React, TypeScript, Performance optimization",
-      salary: "$120k - $160k",
-    },
-  ])
+  const [jobs, setJobs] = useState<Job[]>([])
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    loadJobs()
+  }, [])
+
+  const loadJobs = async () => {
+    try {
+      const data = await jobsApi.getAll()
+      setJobs(data)
+    } catch (error) {
+      console.error('Failed to load jobs:', error)
+    } finally {
+      setLoading(false)
+    }
+  }
 
   const [showForm, setShowForm] = useState(false)
   const initialFormData = useMemo(() => ({ 
     title: "", 
     department: "", 
+    location: "",
+    type: "",
     description: "", 
     requirements: "", 
     salary: "" 
@@ -37,16 +37,22 @@ export default function JobsManager() {
   const [formData, setFormData] = useState(initialFormData)
   const [editingId, setEditingId] = useState<string | null>(null)
 
-  const addJob = () => {
+  const addJob = async () => {
     if (formData.title && formData.department) {
-      if (editingId) {
-        setJobs(jobs.map((j) => (j.id === editingId ? { ...formData, id: editingId } : j)))
-        setEditingId(null)
-      } else {
-        setJobs([...jobs, { ...formData, id: Date.now().toString() }])
+      try {
+        if (editingId) {
+          const updatedJob = await jobsApi.update(parseInt(editingId), formData)
+          setJobs(jobs.map((j) => (j.id === parseInt(editingId) ? updatedJob : j)))
+          setEditingId(null)
+        } else {
+          const newJob = await jobsApi.create(formData)
+          setJobs([...jobs, newJob])
+        }
+        setFormData({ title: "", department: "", location: "", type: "", description: "", requirements: "", salary: "" })
+        setShowForm(false)
+      } catch (error) {
+        console.error('Failed to save job:', error)
       }
-      setFormData({ title: "", department: "", description: "", requirements: "", salary: "" })
-      setShowForm(false)
     }
   }
 
@@ -54,16 +60,31 @@ export default function JobsManager() {
     setFormData({
       title: job.title,
       department: job.department,
+      location: job.location,
+      type: job.type,
       description: job.description,
       requirements: job.requirements,
       salary: job.salary,
     })
-    setEditingId(job.id)
+    setEditingId(job.id.toString())
     setShowForm(true)
   }
 
-  const deleteJob = (id: string) => {
-    setJobs(jobs.filter((j) => j.id !== id))
+  const deleteJob = async (id: string) => {
+    try {
+      await jobsApi.delete(parseInt(id))
+      setJobs(jobs.filter((j) => j.id !== parseInt(id)))
+    } catch (error) {
+      console.error('Failed to delete job:', error)
+    }
+  }
+
+  if (loading) {
+    return (
+      <div className="p-8">
+        <div className="text-center">Loading jobs...</div>
+      </div>
+    )
   }
 
   return (
@@ -78,7 +99,7 @@ export default function JobsManager() {
             setShowForm(!showForm)
             if (showForm) {
               setEditingId(null)
-              setFormData({ title: "", department: "", description: "", requirements: "", salary: "" })
+              setFormData({ title: "", department: "", location: "", type: "", description: "", requirements: "", salary: "" })
             }
           }}
           className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-purple-600 to-purple-700 text-white rounded-lg hover:from-purple-700 hover:to-purple-800 transition-all duration-200 shadow-lg hover:shadow-xl font-semibold"
@@ -150,7 +171,7 @@ export default function JobsManager() {
                 <Edit2 size={18} /> Edit
               </button>
               <button
-                onClick={() => deleteJob(job.id)}
+                onClick={() => deleteJob(job.id.toString())}
                 className="flex-1 flex items-center justify-center gap-2 px-4 py-3 bg-red-50 text-red-600 rounded-lg hover:bg-red-100 transition-all font-semibold hover:shadow-md"
               >
                 <Trash2 size={18} /> Delete

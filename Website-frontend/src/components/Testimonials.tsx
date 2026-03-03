@@ -1,35 +1,37 @@
 import { useState, useEffect } from 'react';
+import axios from 'axios';
+
+interface Testimonial {
+  id: number;
+  name: string;
+  position: string;
+  content: string;
+  avatar: string;
+}
 
 const Testimonials = () => {
-  const testimonials = [
-    {
-      name: "John Doe",
-      position: "CEO, TechCorp",
-      content: "BuiliTech transformed our digital infrastructure. Their innovative solutions helped us scale efficiently and securely.",
-      avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face"
-    },
-    {
-      name: "Jane Smith",
-      position: "CTO, InnovateLabs",
-      content: "The team's expertise in cloud solutions and software development is unmatched. Highly recommend their services.",
-      avatar: "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=100&h=100&fit=crop&crop=face"
-    },
-    {
-      name: "Mike Johnson",
-      position: "Founder, StartupXYZ",
-      content: "From concept to deployment, BuiliTech delivered exceptional results. Their attention to detail is impressive.",
-      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face"
-    }
-  ];
-
+  const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
 
   useEffect(() => {
+    const fetchTestimonials = async () => {
+      try {
+        const res = await axios.get('http://localhost:8000/testimonials');
+        setTestimonials(res.data);
+      } catch (err) { console.error(err); }
+    };
+    fetchTestimonials();
+  }, []);
+
+  useEffect(() => {
+    if (testimonials.length === 0) return;
     const interval = setInterval(() => {
       setCurrentIndex((prevIndex) => (prevIndex + 1) % testimonials.length);
     }, 5000);
     return () => clearInterval(interval);
   }, [testimonials.length]);
+
+  if (testimonials.length === 0) return null;
 
   return (
     <section
@@ -108,11 +110,10 @@ const Testimonials = () => {
               <button
                 key={index}
                 onClick={() => setCurrentIndex(index)}
-                className={`w-3 h-3 rounded-full transition-all duration-300 hover:scale-125 ${
-                  index === currentIndex
-                    ? 'bg-gradient-to-r from-purple-600 to-yellow-500 shadow-lg'
-                    : 'bg-gray-300 hover:bg-purple-300'
-                }`}
+                className={`w-3 h-3 rounded-full transition-all duration-300 hover:scale-125 ${index === currentIndex
+                  ? 'bg-gradient-to-r from-purple-600 to-yellow-500 shadow-lg'
+                  : 'bg-gray-300 hover:bg-purple-300'
+                  }`}
               />
             ))}
           </div>

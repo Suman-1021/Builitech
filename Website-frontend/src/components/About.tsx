@@ -90,9 +90,9 @@ const About = ({ isHomepage = false }: AboutProps) => {
               </div>
               <div className="relative">
                 <div className="absolute inset-0 bg-gradient-to-r from-purple-600 to-yellow-500 rounded-2xl blur opacity-20"></div>
-                <img 
-                  src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&h=400&fit=crop" 
-                  alt="Team collaboration" 
+                <img
+                  src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&h=400&fit=crop"
+                  alt="Team collaboration"
                   className="relative w-full h-80 object-cover rounded-2xl shadow-lg"
                 />
               </div>
@@ -341,8 +341,8 @@ const About = ({ isHomepage = false }: AboutProps) => {
               </div>
               <div className="mt-6 flex items-center gap-2">
                 <div className="w-2 h-2 bg-purple-600 rounded-full animate-pulse"></div>
-                <div className="w-2 h-2 bg-yellow-500 rounded-full animate-pulse" style={{animationDelay: '0.2s'}}></div>
-                <div className="w-2 h-2 bg-purple-600 rounded-full animate-pulse" style={{animationDelay: '0.4s'}}></div>
+                <div className="w-2 h-2 bg-yellow-500 rounded-full animate-pulse" style={{ animationDelay: '0.2s' }}></div>
+                <div className="w-2 h-2 bg-purple-600 rounded-full animate-pulse" style={{ animationDelay: '0.4s' }}></div>
               </div>
             </div>
           </div>

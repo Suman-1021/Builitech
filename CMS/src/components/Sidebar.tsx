@@ -1,6 +1,6 @@
 "use client"
 
-import { Users, Briefcase, Code2, LogOut, ChevronLeft, ChevronRight } from "lucide-react"
+import { Users, Briefcase, Code2, LogOut, ChevronLeft, ChevronRight, Home, Info, Settings, MessageSquare, Phone } from "lucide-react"
 import { useState } from "react"
 
 interface SidebarProps {
@@ -12,9 +12,14 @@ export default function Sidebar({ activeTab, setActiveTab }: SidebarProps) {
   const [isCollapsed, setIsCollapsed] = useState(false)
   
   const menuItems = [
+    { id: "hero", label: "Hero Section", icon: Home },
+    { id: "about", label: "About Us", icon: Info },
+    { id: "services", label: "Services", icon: Settings },
     { id: "projects", label: "Projects", icon: Code2 },
     { id: "team", label: "Team Members", icon: Users },
+    { id: "testimonials", label: "Testimonials", icon: MessageSquare },
     { id: "jobs", label: "Job Openings", icon: Briefcase },
+    { id: "contact", label: "Contact Info", icon: Phone },
   ]
 
   return (

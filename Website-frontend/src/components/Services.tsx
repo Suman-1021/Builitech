@@ -1,259 +1,33 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import axios from 'axios';
 import { Icon } from '@iconify/react';
 
-const Services = () => {
-  const services = [
-    {
-      icon: '💻',
-      title: 'Software Development',
-      description: 'Custom software solutions tailored to your business needs, from web applications to enterprise systems.',
-      color: 'from-purple-500 to-purple-700',
-      details: 'Our software development services include full-stack web development, API development, database design, and custom enterprise applications. We use modern technologies like React, Node.js, Python, and cloud platforms to deliver scalable and maintainable solutions.',
-      features: [
-        'Full-stack web application development',
-        'RESTful and GraphQL API design',
-        'Microservices architecture',
-        'Database design and optimization',
-        'Agile development methodology',
-        'Code quality and testing',
-        'DevOps and CI/CD integration'
-      ],
-      benefits: [
-        'Scalable solutions that grow with your business',
-        'Faster time-to-market with agile practices',
-        'Reduced operational costs through automation',
-        'Improved user experience and engagement',
-        'Enhanced security and compliance'
-      ],
-      useCases: [
-        'Enterprise resource planning systems',
-        'Customer relationship management platforms',
-        'E-commerce and marketplace solutions',
-        'Content management systems',
-        'Custom business applications'
-      ],
-      technologies: ['React', 'Node.js', 'Python', 'Java', 'TypeScript', 'PostgreSQL', 'MongoDB', 'Docker', 'Kubernetes']
-    },
-    {
-      icon: '☁️',
-      title: 'Cloud Solutions',
-      description: 'Migrate to the cloud and leverage scalable infrastructure with AWS, Azure, and Google Cloud.',
-      color: 'from-blue-500 to-blue-700',
-      details: 'We provide comprehensive cloud migration, infrastructure setup, DevOps automation, and cloud-native application development. Our experts help optimize costs, improve security, and ensure high availability of your cloud resources.',
-      features: [
-        'Cloud migration and modernization',
-        'Infrastructure as Code (IaC)',
-        'Container orchestration',
-        'Serverless architecture',
-        'Multi-cloud strategies',
-        'Disaster recovery planning',
-        'Cost optimization and monitoring'
-      ],
-      benefits: [
-        'Reduced infrastructure costs by up to 40%',
-        'Improved scalability and flexibility',
-        'Enhanced security and compliance',
-        'Faster deployment cycles',
-        'Better disaster recovery capabilities'
-      ],
-      useCases: [
-        'Legacy system migration',
-        'Cloud-native application development',
-        'Hybrid cloud deployments',
-        'Data center consolidation',
-        'Disaster recovery solutions'
-      ],
-      technologies: ['AWS', 'Azure', 'Google Cloud', 'Terraform', 'Kubernetes', 'Docker', 'Jenkins', 'Ansible']
-    },
-    {
-      icon: '📱',
-      title: 'Mobile Development',
-      description: 'Native and cross-platform mobile applications for iOS and Android that engage your users.',
-      color: 'from-yellow-400 to-yellow-600',
-      details: 'From concept to deployment, we create engaging mobile apps using React Native, Flutter, and native iOS/Android development. Our solutions include UI/UX design, backend integration, and app store optimization.',
-      features: [
-        'Native iOS and Android development',
-        'Cross-platform mobile apps',
-        'Progressive Web Apps (PWA)',
-        'Mobile UI/UX design',
-        'Backend API integration',
-        'Push notifications',
-        'App store optimization'
-      ],
-      benefits: [
-        'Faster development with cross-platform tools',
-        'Consistent user experience across devices',
-        'Reduced development and maintenance costs',
-        'Faster time-to-market',
-        'Better user engagement and retention'
-      ],
-      useCases: [
-        'Consumer mobile applications',
-        'Enterprise mobile solutions',
-        'E-commerce mobile apps',
-        'Healthcare and telemedicine apps',
-        'FinTech and banking applications'
-      ],
-      technologies: ['React Native', 'Flutter', 'Swift', 'Kotlin', 'Firebase', 'GraphQL', 'Redux', 'App Store Connect']
-    },
-    {
-      icon: '🎨',
-      title: 'UI/UX Design',
-      description: 'Beautiful and intuitive user interfaces that provide exceptional user experiences.',
-      color: 'from-pink-500 to-pink-700',
-      details: 'Our design team creates user-centered interfaces with research-driven design processes. We deliver wireframes, prototypes, design systems, and pixel-perfect implementations that enhance user satisfaction and business goals.',
-      features: [
-        'User research and persona development',
-        'Wireframing and prototyping',
-        'Design system creation',
-        'Responsive design implementation',
-        'Accessibility compliance (WCAG)',
-        'Usability testing',
-        'Design-to-development handoff'
-      ],
-      benefits: [
-        'Increased user satisfaction and engagement',
-        'Reduced bounce rates and improved conversions',
-        'Enhanced brand perception',
-        'Better accessibility and inclusivity',
-        'Streamlined development process'
-      ],
-      useCases: [
-        'Website redesign projects',
-        'Mobile app UI/UX design',
-        'Dashboard and admin panel design',
-        'E-commerce platform design',
-        'SaaS product interfaces'
-      ],
-      technologies: ['Figma', 'Adobe XD', 'Sketch', 'InVision', 'Principle', 'Framer', 'HTML/CSS', 'React']
-    },
-    {
-      icon: '🔒',
-      title: 'Cybersecurity',
-      description: 'Protect your business with comprehensive security solutions and threat management.',
-      color: 'from-red-500 to-red-700',
-      details: 'We offer vulnerability assessments, penetration testing, security audits, incident response, and compliance consulting. Our security experts implement multi-layered protection to safeguard your digital assets.',
-      features: [
-        'Security audits and assessments',
-        'Penetration testing',
-        'Vulnerability management',
-        'Incident response planning',
-        'Security awareness training',
-        'Compliance consulting (GDPR, HIPAA, SOC 2)',
-        'Security architecture design'
-      ],
-      benefits: [
-        'Protection against cyber threats',
-        'Compliance with industry regulations',
-        'Reduced risk of data breaches',
-        'Enhanced customer trust',
-        'Lower insurance premiums'
-      ],
-      useCases: [
-        'Security posture assessment',
-        'Compliance certification',
-        'Incident response planning',
-        'Security architecture review',
-        'Employee security training'
-      ],
-      technologies: ['OWASP', 'NIST', 'ISO 27001', 'SIEM', 'Firewalls', 'IDS/IPS', 'Encryption', 'MFA']
-    },
-    {
-      icon: '🤖',
-      title: 'AI & Machine Learning',
-      description: 'Harness the power of AI and ML to automate processes and gain valuable insights.',
-      color: 'from-purple-600 to-purple-800',
-      details: 'Our AI solutions include machine learning models, natural language processing, computer vision, and predictive analytics. We help businesses automate workflows, improve decision-making, and unlock new opportunities.',
-      features: [
-        'Machine learning model development',
-        'Natural language processing (NLP)',
-        'Computer vision solutions',
-        'Predictive analytics',
-        'Chatbot and virtual assistants',
-        'Recommendation systems',
-        'AI-powered automation'
-      ],
-      benefits: [
-        'Automated business processes',
-        'Improved decision-making with data insights',
-        'Enhanced customer experiences',
-        'Reduced operational costs',
-        'Competitive advantage through innovation'
-      ],
-      useCases: [
-        'Customer service chatbots',
-        'Predictive maintenance systems',
-        'Fraud detection and prevention',
-        'Image and video analysis',
-        'Personalized recommendations'
-      ],
-      technologies: ['TensorFlow', 'PyTorch', 'Python', 'OpenAI', 'Hugging Face', 'AWS SageMaker', 'Azure ML', 'Google AI']
-    },
-    {
-      icon: '📊',
-      title: 'Data Analytics',
-      description: 'Transform data into actionable insights with advanced analytics and business intelligence.',
-      color: 'from-green-500 to-green-700',
-      details: 'We provide data warehousing, ETL processes, dashboard development, and advanced analytics. Our team helps you visualize data, identify trends, and make data-driven decisions to drive business growth.',
-      features: [
-        'Data warehousing and ETL',
-        'Business intelligence dashboards',
-        'Real-time analytics',
-        'Data visualization',
-        'Predictive modeling',
-        'Data quality management',
-        'Custom reporting solutions'
-      ],
-      benefits: [
-        'Data-driven decision making',
-        'Improved operational efficiency',
-        'Better customer insights',
-        'Competitive market analysis',
-        'Revenue growth opportunities'
-      ],
-      useCases: [
-        'Business intelligence dashboards',
-        'Sales and marketing analytics',
-        'Financial reporting and analysis',
-        'Customer behavior analysis',
-        'Operational performance monitoring'
-      ],
-      technologies: ['Tableau', 'Power BI', 'Python', 'R', 'SQL', 'Apache Spark', 'Hadoop', 'Snowflake', 'BigQuery']
-    },
-    {
-      icon: '🔄',
-      title: 'Digital Transformation',
-      description: 'Modernize your business processes and operations with cutting-edge technology solutions.',
-      color: 'from-yellow-500 to-yellow-700',
-      details: 'We guide organizations through digital transformation journeys, implementing automation, cloud adoption, and modern tech stacks. Our consultants work with you to optimize processes and embrace digital innovation.',
-      features: [
-        'Digital strategy consulting',
-        'Process automation and optimization',
-        'Legacy system modernization',
-        'Change management',
-        'Technology roadmap development',
-        'Digital culture transformation',
-        'Innovation lab setup'
-      ],
-      benefits: [
-        'Increased operational efficiency',
-        'Improved customer experience',
-        'Enhanced competitive positioning',
-        'Reduced operational costs',
-        'Future-ready business model'
-      ],
-      useCases: [
-        'Legacy system modernization',
-        'Process automation initiatives',
-        'Digital customer experience transformation',
-        'Workforce digitalization',
-        'Innovation and R&D programs'
-      ],
-      technologies: ['Cloud Platforms', 'RPA', 'Low-code/No-code', 'API Integration', 'Microservices', 'Agile/DevOps']
-    },
-  ];
+interface Service {
+  id: number;
+  icon: string;
+  title: string;
+  description: string;
+  color: string;
+  details: string;
+  features: string[];
+  benefits: string[];
+  useCases: string[];
+  technologies: string[];
+}
 
-  const [selectedService, setSelectedService] = useState<typeof services[0] | null>(null);
+const Services = () => {
+  const [services, setServices] = useState<Service[]>([]);
+  const [selectedService, setSelectedService] = useState<Service | null>(null);
+
+  useEffect(() => {
+    const fetchServices = async () => {
+      try {
+        const res = await axios.get('http://localhost:8000/services');
+        setServices(res.data);
+      } catch (err) { console.error(err); }
+    };
+    fetchServices();
+  }, []);
 
   return (
     <section id="services" className="py-20 bg-gradient-to-b from-white via-purple-50/40 to-white">
@@ -282,7 +56,7 @@ const Services = () => {
               >
                 {/* Gradient overlay on hover */}
                 <div className={`absolute inset-0 bg-gradient-to-br ${service.color} opacity-0 group-hover:opacity-5 transition-opacity duration-300 rounded-xl`}></div>
-                
+
                 <div
                   className={`relative w-16 h-16 bg-gradient-to-r ${service.color} rounded-xl flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform duration-300 shadow-lg`}
                 >
@@ -310,11 +84,11 @@ const Services = () => {
 
         {/* Service Details Modal */}
         {selectedService && (
-          <div 
+          <div
             className="fixed inset-0 bg-black bg-opacity-70 backdrop-blur-sm flex items-center justify-center z-50 p-4 animate-fade-in overflow-y-auto"
             onClick={() => setSelectedService(null)}
           >
-            <div 
+            <div
               className="bg-white rounded-3xl max-w-4xl w-full max-h-[95vh] overflow-y-auto shadow-2xl border border-gray-100 transform transition-all duration-300 ease-out animate-scale-in my-8"
               onClick={(e) => e.stopPropagation()}
             >

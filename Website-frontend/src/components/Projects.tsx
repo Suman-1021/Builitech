@@ -1,143 +1,35 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import axios from 'axios';
 import { Icon } from '@iconify/react';
 
-const Projects = () => {
-  const projects = [
-    {
-      id: 1,
-      title: 'E-Commerce Platform',
-      description: 'A full-stack e-commerce solution with real-time inventory management and payment integration.',
-      image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&h=600&fit=crop',
-      technologies: ['React', 'Node.js', 'MongoDB', 'Stripe'],
-      gradient: 'from-purple-500 to-purple-700',
-      details: 'A comprehensive e-commerce platform that revolutionized online shopping with advanced features including real-time inventory tracking, secure payment processing, personalized recommendations, and seamless checkout experience.',
-      features: [
-        'Real-time inventory management system',
-        'Secure payment gateway integration with Stripe',
-        'Advanced search and filtering capabilities',
-        'User authentication and profile management',
-        'Order tracking and history',
-        'Admin dashboard for product management',
-        'Responsive design for all devices'
-      ],
-      challenges: 'The main challenge was handling high traffic during peak shopping seasons while maintaining real-time inventory accuracy across multiple warehouses.',
-      results: 'Increased sales by 45%, reduced cart abandonment by 30%, and improved customer satisfaction scores by 4.2/5.',
-      duration: '6 months',
-      teamSize: '8 members'
-    },
-    {
-      id: 2,
-      title: 'Healthcare Management System',
-      description: 'Comprehensive healthcare platform for patient management and telemedicine services.',
-      image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=800&h=600&fit=crop',
-      technologies: ['Vue.js', 'Python', 'PostgreSQL', 'AWS'],
-      gradient: 'from-blue-500 to-blue-700',
-      details: 'A HIPAA-compliant healthcare management system that streamlines patient care, appointment scheduling, medical records management, and telemedicine consultations.',
-      features: [
-        'Electronic Health Records (EHR) system',
-        'Telemedicine video consultation platform',
-        'Appointment scheduling and reminders',
-        'Prescription management and e-prescriptions',
-        'Billing and insurance claim processing',
-        'Patient portal with secure access',
-        'Analytics dashboard for healthcare providers'
-      ],
-      challenges: 'Ensuring HIPAA compliance while providing a seamless user experience and integrating with multiple third-party medical devices and systems.',
-      results: 'Reduced appointment no-shows by 25%, improved patient satisfaction by 40%, and decreased administrative workload by 35%.',
-      duration: '8 months',
-      teamSize: '12 members'
-    },
-    {
-      id: 3,
-      title: 'FinTech Mobile App',
-      description: 'Mobile banking application with biometric authentication and real-time transactions.',
-      image: 'https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=800&h=600&fit=crop',
-      technologies: ['React Native', 'Node.js', 'Firebase', 'Blockchain'],
-      gradient: 'from-yellow-400 to-yellow-600',
-      details: 'A cutting-edge mobile banking application featuring biometric security, real-time transactions, cryptocurrency support, and AI-powered financial insights.',
-      features: [
-        'Biometric authentication (Face ID, Touch ID)',
-        'Real-time transaction processing',
-        'Cryptocurrency wallet integration',
-        'AI-powered spending analytics',
-        'Bill payment and money transfer',
-        'Investment portfolio tracking',
-        'Push notifications for transactions'
-      ],
-      challenges: 'Implementing robust security measures while maintaining fast transaction speeds and ensuring regulatory compliance across multiple jurisdictions.',
-      results: 'Achieved 99.9% uptime, processed over 1M transactions, and received 4.8/5 app store rating with 500K+ downloads.',
-      duration: '10 months',
-      teamSize: '10 members'
-    },
-    {
-      id: 4,
-      title: 'IoT Dashboard',
-      description: 'Real-time monitoring dashboard for IoT devices with analytics and alerting system.',
-      image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&h=600&fit=crop',
-      technologies: ['Angular', 'Python', 'InfluxDB', 'Docker'],
-      gradient: 'from-green-500 to-green-700',
-      details: 'An advanced IoT monitoring platform that provides real-time device tracking, data visualization, predictive analytics, and automated alerting for industrial IoT deployments.',
-      features: [
-        'Real-time device monitoring and status',
-        'Customizable data visualization dashboards',
-        'Predictive maintenance alerts',
-        'Historical data analysis and reporting',
-        'Multi-device management interface',
-        'Automated alerting system',
-        'Scalable cloud infrastructure'
-      ],
-      challenges: 'Handling massive data streams from thousands of IoT devices while maintaining real-time performance and ensuring data accuracy.',
-      results: 'Reduced device downtime by 60%, improved operational efficiency by 45%, and enabled predictive maintenance saving 30% on maintenance costs.',
-      duration: '7 months',
-      teamSize: '9 members'
-    },
-    {
-      id: 5,
-      title: 'Learning Management System',
-      description: 'Educational platform with video streaming, quizzes, and progress tracking.',
-      image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&h=600&fit=crop',
-      technologies: ['React', 'Django', 'PostgreSQL', 'Redis'],
-      gradient: 'from-purple-600 to-purple-800',
-      details: 'A comprehensive learning management system designed for educational institutions, featuring video streaming, interactive assessments, progress tracking, and collaborative learning tools.',
-      features: [
-        'HD video streaming with adaptive bitrate',
-        'Interactive quizzes and assignments',
-        'Real-time progress tracking',
-        'Discussion forums and chat',
-        'Certificate generation',
-        'Gamification elements',
-        'Mobile app for on-the-go learning'
-      ],
-      challenges: 'Delivering high-quality video content to thousands of concurrent users while maintaining low latency and ensuring accessibility compliance.',
-      results: 'Served 50K+ students, achieved 95% course completion rate, and improved student engagement by 55%.',
-      duration: '9 months',
-      teamSize: '11 members'
-    },
-    {
-      id: 6,
-      title: 'Supply Chain Management',
-      description: 'Enterprise solution for supply chain optimization and logistics management.',
-      image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&h=600&fit=crop',
-      technologies: ['Next.js', 'Java', 'MySQL', 'Kubernetes'],
-      gradient: 'from-yellow-500 to-yellow-700',
-      details: 'An enterprise-grade supply chain management system that optimizes logistics, inventory, and distribution networks with AI-powered demand forecasting and route optimization.',
-      features: [
-        'End-to-end supply chain visibility',
-        'AI-powered demand forecasting',
-        'Route optimization algorithms',
-        'Inventory management across warehouses',
-        'Supplier relationship management',
-        'Real-time shipment tracking',
-        'Advanced analytics and reporting'
-      ],
-      challenges: 'Integrating with multiple ERP systems, handling complex logistics calculations, and ensuring real-time synchronization across global supply chains.',
-      results: 'Reduced inventory costs by 35%, improved delivery times by 28%, and increased supply chain efficiency by 42%.',
-      duration: '12 months',
-      teamSize: '15 members'
-    },
-  ];
+interface Project {
+  id: number;
+  title: string;
+  description: string;
+  image: string;
+  technologies: string[];
+  gradient: string;
+  details: string;
+  features: string[];
+  challenges: string;
+  results: string;
+  duration: string;
+  teamSize: string;
+}
 
-  const [selectedProject, setSelectedProject] = useState<typeof projects[0] | null>(null);
+const Projects = () => {
+  const [projects, setProjects] = useState<Project[]>([]);
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+
+  useEffect(() => {
+    const fetchProjects = async () => {
+      try {
+        const res = await axios.get('http://localhost:8000/projects');
+        setProjects(res.data);
+      } catch (err) { console.error('Error fetching projects:', err); }
+    };
+    fetchProjects();
+  }, []);
 
   return (
     <section id="projects" className="py-20 bg-gradient-to-b from-white via-purple-50/40 to-white">
@@ -166,7 +58,7 @@ const Projects = () => {
               >
                 {/* Gradient overlay on hover */}
                 <div className={`absolute inset-0 bg-gradient-to-br ${project.gradient} opacity-0 group-hover:opacity-5 transition-opacity duration-300 rounded-2xl`}></div>
-                
+
                 <div className="relative h-48 overflow-hidden">
                   <img
                     src={project.image}
@@ -205,7 +97,7 @@ const Projects = () => {
                     </div>
                   </div>
 
-                  <button 
+                  <button
                     onClick={() => setSelectedProject(project)}
                     className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-gradient-to-r from-purple-600 to-purple-700 text-white text-sm font-semibold rounded-lg hover:from-purple-700 hover:to-purple-800 hover:shadow-lg hover:scale-105 transition-all duration-300 group/btn"
                   >
@@ -220,11 +112,11 @@ const Projects = () => {
 
         {/* Project Details Modal */}
         {selectedProject && (
-          <div 
+          <div
             className="fixed inset-0 bg-black bg-opacity-70 backdrop-blur-sm flex items-center justify-center z-50 p-4 animate-fade-in overflow-y-auto"
             onClick={() => setSelectedProject(null)}
           >
-            <div 
+            <div
               className="bg-white rounded-3xl max-w-4xl w-full max-h-[95vh] overflow-y-auto shadow-2xl border border-gray-100 transform transition-all duration-300 ease-out animate-scale-in my-8"
               onClick={(e) => e.stopPropagation()}
             >

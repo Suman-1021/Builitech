@@ -1,33 +1,29 @@
+import { useState, useEffect } from 'react';
+import axios from 'axios';
+import { ArrowRight, Briefcase, MapPin, Clock } from 'lucide-react';
+
+interface Job {
+  id: number;
+  title: string;
+  department: string;
+  location: string;
+  type: string;
+  description: string;
+  requirements: string[];
+}
+
 const Careers = () => {
-  const jobListings = [
-    {
-      id: 1,
-      title: 'Senior Full-Stack Developer',
-      department: 'Engineering',
-      location: 'Remote / San Francisco',
-      type: 'Full-time',
-      description: 'We are looking for an experienced full-stack developer to join our engineering team.',
-      requirements: ['5+ years of experience', 'React, Node.js, TypeScript', 'Cloud experience'],
-    },
-    {
-      id: 2,
-      title: 'UI/UX Designer',
-      department: 'Design',
-      location: 'New York / Remote',
-      type: 'Full-time',
-      description: 'Join our design team to create beautiful and intuitive user experiences.',
-      requirements: ['3+ years of experience', 'Figma, Adobe XD', 'Portfolio required'],
-    },
-    {
-      id: 3,
-      title: 'DevOps Engineer',
-      department: 'Engineering',
-      location: 'Austin / Remote',
-      type: 'Full-time',
-      description: 'Help us build and maintain scalable infrastructure and CI/CD pipelines.',
-      requirements: ['4+ years of experience', 'AWS, Docker, Kubernetes', 'CI/CD expertise'],
-    }
-  ];
+  const [jobs, setJobs] = useState<Job[]>([]);
+
+  useEffect(() => {
+    const fetchJobs = async () => {
+      try {
+        const res = await axios.get('http://localhost:8000/jobs');
+        setJobs(res.data);
+      } catch (err) { console.error(err); }
+    };
+    fetchJobs();
+  }, []);
 
   return (
     <section id="careers" className="py-20 bg-gradient-to-b from-white via-purple-50/30 to-white">
@@ -47,7 +43,7 @@ const Careers = () => {
         </div>
 
         <div className="grid md:grid-cols-2 gap-6">
-          {jobListings.map((job) => (
+          {jobs.map((job) => (
             <div
               key={job.id}
               className="bg-white p-6 rounded-xl border border-gray-100 hover:border-yellow-300 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1"

@@ -3,6 +3,8 @@
 interface JobFormData {
   title: string
   department: string
+  location: string
+  type: string
   description: string
   requirements: string
   salary: string
@@ -31,6 +33,20 @@ export default function JobForm({ initialData, onSubmit, onCancel, isEditing }: 
         placeholder="Department"
         value={initialData.department}
         onChange={(e) => onSubmit({ ...initialData, department: e.target.value })}
+        className="w-full px-4 py-3 border border-gray-200 rounded-lg mb-4 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
+      />
+      <input
+        type="text"
+        placeholder="Location (e.g., Remote / San Francisco)"
+        value={initialData.location}
+        onChange={(e) => onSubmit({ ...initialData, location: e.target.value })}
+        className="w-full px-4 py-3 border border-gray-200 rounded-lg mb-4 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
+      />
+      <input
+        type="text"
+        placeholder="Job Type (e.g., Full-time, Part-time)"
+        value={initialData.type}
+        onChange={(e) => onSubmit({ ...initialData, type: e.target.value })}
         className="w-full px-4 py-3 border border-gray-200 rounded-lg mb-4 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
       />
       <textarea
